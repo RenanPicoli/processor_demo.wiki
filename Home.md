@@ -8,5 +8,9 @@ This project is a setup for testing microprocessor repo (https://github.com/Rena
 * The filter has only one input (single precision current sample) and only one output (single precision current output), previous samples are stored inside the filter.
 * Filter coefficients might be updated every sampling edge, as long as a WREN signal is held high on the previous sampling edge.
 
+Bellow we see a plot comparing output of filter implemented in Octave e output simulated in Modelsim:
+<img src="https://user-images.githubusercontent.com/19754679/92308278-f68d7f80-ef72-11ea-93d6-74b277b0160c.png" title="octave simulation vs modelsim simulation" width="800" height="400">
+
+
 
 
