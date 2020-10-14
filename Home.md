@@ -11,6 +11,13 @@ This project is a setup for testing microprocessor repo (https://github.com/Rena
 Bellow we see a plot comparing output of filter implemented in Octave e output simulated in Modelsim:
 <img src="https://user-images.githubusercontent.com/19754679/92308278-f68d7f80-ef72-11ea-93d6-74b277b0160c.png" title="octave simulation vs modelsim simulation" width="800" height="400">
 
+# Memory Map
 
+| Range | Size | Peripheral|
+|:-----:|:-----:|:-------:|
+| 0x000 to 0x07F | 128 Bytes | Filter coefficients |
+| 0x080 to 0x0FF | 128 Bytes | Filter xN |
+| 0x100 to 0x2FF | 512 Bytes | Inner product and future peripherals |
+| 0x300 to 0x3FF | 256 Bytes | Cache (64 addresses) |
 
 
