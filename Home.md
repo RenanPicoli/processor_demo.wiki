@@ -16,9 +16,9 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 
 | Range | Size | Peripheral|
 |:-----:|:-----:|:-------:|
-| 0x00 to 0x1F | 128 bytes | Filter coefficients |
-| 0x20 to 0x3F | 128 bytes | Filter xN |
-| 0x40 to 0x7F | 256 bytes | Cache (64 addresses) |
-| 0x80 to 0xFF | 512 bytes | Inner product and future peripherals |
+| 0x00 to 0x0F | 64 bytes | Filter coefficients |
+| 0x10 to 0x1F | 64 bytes | Filter xN |
+| 0x20 to 0x3F | 128 bytes | Cache (32 addresses) |
+| 0x40 to 0x7F | 256 bytes | Inner product and future peripherals |
 
 
