@@ -52,6 +52,19 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x0A | y_fifo_output[4]* | y[n-5]* |
 | 0x0B to 0x0F | Reserved | Unnused |
 
-*: Whether a registers contains feedback, feed-forward or invalid coefficient is determined by constants P,Q in the top level entity.
+*: Whether a register contains input, output or invalid value is determined by constants P,Q in the top level entity.
 
+## Cache
 
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 to 0x1F | possible_outputs | generic 32 bit data |
+
+## Inner Product
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 to 0x0F | d_ff_A | 1st vector (A) components |
+| 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
+| 0x20 | d_ff_result  | result of inner product (A.B) |
+| 0x21 to 0x3F | Reserved  | Unnused |
