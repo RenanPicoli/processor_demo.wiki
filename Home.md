@@ -31,7 +31,7 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 |:------:|:-------------:|:-----------:|
 | 0x00 to 0x05 | coeffs_b* | Feed-forward filter coefficients* |
 | 0x06 to 0x0A | coeffs_a*  | Feedback filter coefficients* |
-| 0x0B to 0x0F | Reserved  | Unnused |
+| 0x0B to 0x0F | Reserved  | Unused |
 
 *: Whether a register contains feedback, feed-forward or invalid coefficient is determined by constants P,Q in the top level entity.
 
@@ -50,7 +50,7 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x08 | y_fifo_output[2]* | y[n-3]* |
 | 0x09 | y_fifo_output[3]* | y[n-4]* |
 | 0x0A | y_fifo_output[4]* | y[n-5]* |
-| 0x0B to 0x0F | Reserved | Unnused |
+| 0x0B to 0x0F | Reserved | Unused |
 
 *: Whether a register contains input, output or invalid value is determined by constants P,Q in the top level entity.
 
@@ -67,4 +67,4 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x00 to 0x0F | d_ff_A | 1st vector (A) components |
 | 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
 | 0x20 | d_ff_result  | result of inner product (A.B) |
-| 0x21 to 0x3F | Reserved  | Unnused |
+| 0x21 to 0x3F | Reserved  | Unused |
