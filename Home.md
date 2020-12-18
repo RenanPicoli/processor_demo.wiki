@@ -21,4 +21,37 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x20 to 0x3F | 128 bytes | Cache (32 addresses) |
 | 0x40 to 0x7F | 256 bytes | Inner product and future peripherals |
 
+# Register Maps
+
+All registers are 32 bit wide (most of  them are used to stores single precision floating point numbers). There are not any bits with special meaning.
+
+## Filter Coefficients
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 to 0x05 | coeffs_b* | Feed-forward filter coefficients* |
+| 0x06 to 0x0A | coeffs_a*  | Feedback filter coefficients* |
+| 0x0B to 0x0F | Reserved  | Unnused |
+
+*: Whether a register contains feedback, feed-forward or invalid coefficient is determined by constants P,Q in the top level entity.
+
+## Filter xN
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | x_fifo_output[0]* | x[n]* |
+| 0x01 | x_fifo_output[1]* | x[n-1]* |
+| 0x02 | x_fifo_output[2]* | x[n-2]* |
+| 0x03 | x_fifo_output[3]* | x[n-3]* |
+| 0x04 | x_fifo_output[4]* | x[n-4]* |
+| 0x05 | x_fifo_output[5]* | x[n-5]* |
+| 0x06 | y_fifo_output[0]* | y[n-1]* |
+| 0x07 | y_fifo_output[1]* | y[n-2]* |
+| 0x08 | y_fifo_output[2]* | y[n-3]* |
+| 0x09 | y_fifo_output[3]* | y[n-4]* |
+| 0x0A | y_fifo_output[4]* | y[n-5]* |
+| 0x0B to 0x0F | Reserved | Unnused |
+
+*: Whether a registers contains feedback, feed-forward or invalid coefficient is determined by constants P,Q in the top level entity.
+
 
