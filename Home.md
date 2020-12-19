@@ -75,7 +75,7 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 to 0x0F | d_ff_A | 1st vector and result (A) components |
+| 0x00 to 0x0F | d_ff_A | 1st vector and accumulator (A) components |
 | 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
-| 0x20 | scalar| scalar (lambda) |
+| 0x20 | d_ff_lambda | scalar (lambda) |
 | 0x21 to 0x3F | Reserved  | Unused |
