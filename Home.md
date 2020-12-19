@@ -71,7 +71,7 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x20 | d_ff_result  | result of inner product (A.B) |
 | 0x21 to 0x3F | Reserved  | Unused |
 
-## VMAC (vectorial multiply-accumulator unit)
+## VMAC (vectorial multiply-accumulator)
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
