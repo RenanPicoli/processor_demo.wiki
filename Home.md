@@ -70,3 +70,12 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
 | 0x20 | d_ff_result  | result of inner product (A.B) |
 | 0x21 to 0x3F | Reserved  | Unused |
+
+## VMAC (vectorial multiply-accumulator unit)
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 to 0x0F | d_ff_A | 1st vector and result (A) components |
+| 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
+| 0x20 | scalar| scalar (lambda) |
+| 0x21 to 0x3F | Reserved  | Unused |
