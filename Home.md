@@ -21,7 +21,8 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x20 to 0x3F | 128 bytes | Cache (32 addresses) |
 | 0x40 to 0x7F | 256 bytes | Inner product |
 | 0x80 to 0xBF | 256 bytes | VMAC |
-| 0xC0 to 0xFF | 256 bytes | Unused |
+| 0xC0 | 1 byte | current filter output |
+| 0xC1 to 0xFF | 255 bytes | Unused |
 
 # Register Maps
 
