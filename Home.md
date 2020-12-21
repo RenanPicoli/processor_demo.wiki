@@ -21,8 +21,9 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x20 to 0x3F | 128 bytes | Cache (32 addresses) |
 | 0x40 to 0x7F | 256 bytes | Inner product |
 | 0x80 to 0xBF | 256 bytes | VMAC |
-| 0xC0 | 1 byte | current filter output |
-| 0xC1 to 0xFF | 255 bytes | Unused |
+| 0xC0 | 1 byte | Filter output |
+| 0xC1 to 0xFF | 1 byte | Desired response |
+| 0xC2 to 0xFF | 255 bytes | Unused |
 
 # Register Maps
 
@@ -80,3 +81,15 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
 | 0x20 | d_ff_lambda | scalar (lambda) |
 | 0x21 to 0x3F | Reserved  | Unused |
+
+## Filter output
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | filter_out | current filter output |
+
+## Desired response
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | d_ff_desired | stores the desired response |
