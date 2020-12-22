@@ -22,12 +22,14 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x40 to 0x7F | 256 bytes | Inner product |
 | 0x80 to 0xBF | 256 bytes | VMAC |
 | 0xC0 | 1 byte | Filter output |
-| 0xC1 to 0xFF | 1 byte | Desired response |
-| 0xC2 to 0xFF | 255 bytes | Unused |
+| 0xC1 | 1 byte | Desired response |
+| 0xC2 | 1 byte | Filter status |
+| 0xC3 | 1 byte | interrupt controller |
+| 0xC4 to 0xFF | 255 bytes | Unused |
 
 # Register Maps
 
-All registers are 32 bit wide (most of  them are used to stores single precision floating point numbers). There are not any bits with special meaning.
+All registers are 32 bit wide (most of  them are used to stores single precision floating point numbers). There are not any bits with special meaning, except where it is specified.
 
 ## Filter Coefficients
 
@@ -93,3 +95,21 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
 | 0x00 | d_ff_desired | stores the desired response |
+
+## Filter status
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | filter_status | filter status of convergency |
+
+bit 0: weight convergency; set this bit if weight converged (% change less than a certain value)
+bit 1: response convergency; TO DO; if response converged (% change less than another certain value)
+
+## Interrupt controller status
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | irq_pending | interrupts pending |
+
+bit 0: filter_irq_pend; filter generated irq is pending
+bit 1: mmu_irq_pen; mmu generated irq is pending
