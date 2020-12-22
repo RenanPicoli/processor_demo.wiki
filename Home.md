@@ -102,8 +102,8 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 |:------:|:-------------:|:-----------:|
 | 0x00 | filter_status | filter status of convergency |
 
-bit 0: weight convergency; set this bit if weight converged (% change less than a certain value)
-bit 1: response convergency; TO DO; if response converged (% change less than another certain value)
+* bit 0: weight convergency; set this bit if weight converged (% change less than a certain value)
+* bit 1: response convergency; TO DO; if response converged (% change less than another certain value)
 
 ## Interrupt controller status
 
@@ -111,5 +111,5 @@ bit 1: response convergency; TO DO; if response converged (% change less than an
 |:------:|:-------------:|:-----------:|
 | 0x00 | irq_pending | interrupts pending |
 
-bit 0: filter_irq_pend; filter generated irq is pending
-bit 1: mmu_irq_pen; mmu generated irq is pending
+* bit 0: filter_irq_pend; filter generated irq is pending
+* bit 1: mmu_irq_pend; mmu generated irq is pending
