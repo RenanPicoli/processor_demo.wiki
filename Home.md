@@ -21,13 +21,14 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x00 to 0x07 | 32 bytes | Filter coefficients |
 | 0x08 to 0x0F | 32 bytes | Filter xN |
 | 0x10 to 0x17 | 32 bytes | Cache (8 addresses) |
-| 0x18 to 0x37 | 128 bytes | Inner product |
-| 0x38 to 0x87 | 128 bytes | VMAC |
-| 0x88 | 1 byte | Filter output |
-| 0x89 | 1 byte | Desired response |
-| 0x8A | 1 byte | Filter status |
-| 0x8B | 1 byte | interrupt controller |
-| 0x8C to 0xFF | 255 bytes | Unused |
+| 0x18 to 0x1F | 32 bytes | Unused |
+| 0x20 to 0x3F | 128 bytes | Inner product |
+| 0x40 to 0x5F | 128 bytes | VMAC |
+| 0x60 | 1 byte | Filter output |
+| 0x61 | 1 byte | Desired response |
+| 0x62 | 1 byte | Filter status |
+| 0x63 | 1 byte | interrupt controller |
+| 0x64 to 0x7F | 124 bytes | Unused |
 
 # Register Maps
 
