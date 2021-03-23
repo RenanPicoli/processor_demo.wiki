@@ -26,6 +26,8 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x18 to 0x1F | 32 bytes | Unused |
 | 0x20 to 0x3F | 128 bytes | Inner product |
 | 0x40 to 0x5F | 128 bytes | VMAC |
+| 0x60 to 0x63 | 16 bytes | I2C master |
+| 0x64 to 0x67 | 16 bytes | I2S master |
 | 0x60 | 4 bytes | Filter output |
 | 0x61 | 4 bytes | Desired response |
 | 0x62 | 4 bytes | Filter status |
