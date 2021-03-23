@@ -91,6 +91,24 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x20 | d_ff_lambda | scalar (lambda) |
 | 0x21 to 0x3F | Reserved  | Unused |
 
+## I2C master
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | CR | control register |
+| 0x01 | DR  | data register |
+| 0x02 | irq_ctrl | status of I2C IRQ's |
+| 0x03 | Reserved  | Unused |
+
+## I2S master transmitter
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | CR | control register |
+| 0x01 | DR  | data register |
+| 0x02 | irq_ctrl | status of I2S IRQ's |
+| 0x03 | SR | status register |
+
 ## Filter output
 
 | Offset | Register name | Description |
