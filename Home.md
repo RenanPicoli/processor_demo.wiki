@@ -100,6 +100,12 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x02 | irq_ctrl | status of I2C IRQ's |
 | 0x03 | Reserved  | Unused |
 
+control register bits: 
+* bit 10: I2C_EN (write '1' to start, reset automatically)
+* bits 9:8 WORDS - 1 (MSByte first, MSB first);
+* bits 7:1 slave address;
+* bit 0: read (0) or write (1)
+
 ## I2S master transmitter
 
 | Offset | Register name | Description |
@@ -108,6 +114,28 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x01 | DR  | data register |
 | 0x02 | irq_ctrl | status of I2S IRQ's |
 | 0x03 | SR | status register |
+
+control register bits:
+* bit 7 LRFS: left-rifgt fifo select: 0 selects left fifo, 1 selects right fifo
+* bits 6:4 DS data size, (DS+1)*4 is the word length to use for each channel (will be also half of a frame size).
+--		Each fifo stage contains two of these words (one frame), right-aligned.
+--		(000: 4 bit, 001: 8 bit, 010: 12 bit, 011: 16 bit, 100: 20 bit, 101: 24 bit, 110: 28 bit, 111: 32 bit)
+* bits 3:1 NFR number of frames to transmit, if NFR=0, transmits forever;
+--		Each frame is a pair of left-right data.
+--		Older data from fifo is sent first, MSB first for each channel)
+* bit 0: I2S_EN (write '1' to start, reset automatically)
+
+irq_ctrl bits:
+* bit 0: BTF (sucessful transfer)
+
+status register (write-only):
+* bit 6: TX (I2S is transmitting)
+* bit 5: ROVF (right fifo is overflowing in this clock cycle)
+* bit 4: LOVF (left fifo is overflowing in this clock cycle)
+* bit 3: REMP (right fifo is empty)
+* bit 2: LEMP (left fifo is empty)
+* bit 1: RFULL (right fifo is full)
+* bit 0: LFULL (left fifo is full)
 
 ## Filter output
 
