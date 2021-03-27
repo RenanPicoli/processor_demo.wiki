@@ -32,7 +32,7 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 
 1. Processor receives a single IRQ from interrupt controller
 
-2. Processor finishes current instruction
+2. Processor finishes current instruction. New interrupts are not allowed.
 
 3. Processor saves context (register)
 
@@ -40,7 +40,7 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 
 5. Then, software must clear the pending bit of peripheral(s) which will be serviced. This prevents the interrupt to keep being raised while it is serviced
 
-6. Next instruction after clearing the pending bits is to send the signal IACK to the interrupt controller, which will route it the appropriate device
+6. Next instruction after clearing the pending bits is to send the signal IACK to the interrupt controller, which will route it the appropriate device. New interrupts are enabled again
 
 7. Device must use IACK to reset the IRQ line
 
