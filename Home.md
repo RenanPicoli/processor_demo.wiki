@@ -160,7 +160,7 @@ control register bits:
 irq_ctrl bits:
 * bit 0: BTF (sucessful transfer)
 
-status register (write-only):
+status register (read-only):
 * bit 6: TX (I2S is transmitting)
 * bit 5: ROVF (right fifo is overflowing in this clock cycle)
 * bit 4: LOVF (left fifo is overflowing in this clock cycle)
@@ -197,4 +197,5 @@ status register (write-only):
 | 0x00 | irq_pending | interrupts pending |
 
 * bit 0: filter_irq_pend; filter generated irq is pending
-* bit 1: mmu_irq_pend; mmu generated irq is pending
+* bit 1: i2c_irq_pend; i2c generated irq is pending
+* bit 2: i2s_irq_pend; i2s generated irq is pending
