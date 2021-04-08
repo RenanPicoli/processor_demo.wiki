@@ -40,9 +40,11 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 
 5. Then, software must clear the pending bit of peripheral(s) which will be serviced. This prevents the interrupt to keep being raised while it is serviced
 
+5.1 For peripherals containing more than one interrupt source (I2C and I2S), software must ADDITIONALLY clear the pending bit corresponding to interrupt source inside that peripheral
+
 6. Next instruction after clearing the pending bits is to send the signal IACK to the interrupt controller, which will route it the appropriate device. New interrupts are enabled again
 
-7. Device must use IACK to reset the IRQ line
+7. Device must use IACK to reset the corresponding IRQ line
 
 8. Software then starts ISR checking the corresponding peripheral status register (SR) to check what caused the interruption and decide what to do
 
