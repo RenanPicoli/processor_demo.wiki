@@ -132,8 +132,8 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 |:------:|:-------------:|:-----------:|
 | 0x00 | CR | control register |
 | 0x01 | DR  | data register |
-| 0x02 | irq_ctrl | status of I2C IRQ's |
-| 0x03 | Reserved  | Unused |
+| 0x02 to 0x03 | Reserved  | Unused |
+| 0x04 to 0x07 | irq_ctrl* | status of I2C IRQ's |
 
 control register bits: 
 * bit 10: I2C_EN (write '1' to start, reset automatically)
@@ -141,14 +141,17 @@ control register bits:
 * bits 7:1 slave address;
 * bit 0: read (0) or write (1)
 
+*: same component as the global interrupt controller
+
 ## I2S master transmitter
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
 | 0x00 | CR | control register |
 | 0x01 | DR  | data register |
-| 0x02 | irq_ctrl | status of I2S IRQ's |
-| 0x03 | SR | status register |
+| 0x02 | SR | status register |
+| 0x03 | Reserved  | Unused |
+| 0x04 to 0x07 | irq_ctrl* | status of I2S IRQ's |
 
 control register bits:
 * bit 7 LRFS: left-rifgt fifo select: 0 selects left fifo, 1 selects right fifo
@@ -171,6 +174,8 @@ status register (read-only):
 * bit 2: LEMP (left fifo is empty)
 * bit 1: RFULL (right fifo is full)
 * bit 0: LFULL (left fifo is full)
+
+*: same component as the global interrupt controller
 
 ## Filter output
 
