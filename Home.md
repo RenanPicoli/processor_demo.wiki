@@ -60,14 +60,14 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x18 to 0x1F | 32 bytes | Unused |
 | 0x20 to 0x3F | 128 bytes | Inner product |
 | 0x40 to 0x5F | 128 bytes | VMAC |
-| 0x60 to 0x63 | 16 bytes | I2C master |
-| 0x64 to 0x67 | 16 bytes | I2S master |
-| 0x68 | 4 bytes | Filter output |
-| 0x69 | 4 bytes | Desired response |
-| 0x6A | 4 bytes | Filter status |
-| 0x6B | 4 bytes | Unused |
-| 0x6C to 0x6F | 16 bytes | interrupt controller |
-| 0x70 to 0x7F | 64 bytes | Unused |
+| 0x60 to 0x67 | 32 bytes | I2C master |
+| 0x68 to 0x6F | 32 bytes | I2S master |
+| 0x70 | 4 bytes | Filter output |
+| 0x71 | 4 bytes | Desired response |
+| 0x72 | 4 bytes | Filter status |
+| 0x73 | 4 bytes | Unused |
+| 0x74 to 0x77 | 16 bytes | interrupt controller |
+| 0x78 to 0x7F | 32 bytes | Unused |
 
 # Register Maps
 
