@@ -193,12 +193,26 @@ status register (read-only):
 * bit 0: weight convergency; set this bit if weight converged (% change less than a certain value)
 * bit 1: response convergency; TO DO; if response converged (% change less than another certain value)
 
-## Interrupt controller status
+## Interrupt controller
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 | irq_pending | interrupts pending |
+| 0x00 | irq_pend | interrupts pending |
+| 0x01 | iack_pend | acks pending |
+| 0x02 | iack_finished | acks finished (sent) |
+| 0x03 | Reserved  | Unused |
 
+irq_pend bits (write zero to clear, writing '1' does nothing):
 * bit 0: filter_irq_pend; filter generated irq is pending
 * bit 1: i2c_irq_pend; i2c generated irq is pending
 * bit 2: i2s_irq_pend; i2s generated irq is pending
+
+iack_pend bits (read-only):
+* bit 0: filter_iack_pend; filter iack is pending
+* bit 1: i2c_iack_pend; i2c iack is pending
+* bit 2: i2s_iack_pend; i2s iack is pending
+
+iack_finished bits (read-only):
+* bit 0: filter_irq_pend; iack was sent to filter
+* bit 1: i2c_irq_pend; iack was sent to i2c 
+* bit 2: i2s_irq_pend; iack was sent to i2s
