@@ -65,8 +65,9 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 | 0x68 | 4 bytes | Filter output |
 | 0x69 | 4 bytes | Desired response |
 | 0x6A | 4 bytes | Filter status |
-| 0x6B | 4 bytes | interrupt controller |
-| 0x6C to 0x7F | 80 bytes | Unused |
+| 0x6B | 4 bytes | Unused |
+| 0x6C to 0x6F | 16 bytes | interrupt controller |
+| 0x70 to 0x7F | 64 bytes | Unused |
 
 # Register Maps
 
