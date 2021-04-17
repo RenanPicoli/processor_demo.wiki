@@ -30,6 +30,8 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 
 # Interruption Scheme
 
+Triggering method is level-sensitive: active level is high.
+
 1. Processor receives a single IRQ from interrupt controller
 
 2. Processor finishes current instruction. New interrupts are not allowed.
