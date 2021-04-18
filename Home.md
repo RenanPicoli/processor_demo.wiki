@@ -145,6 +145,14 @@ control register bits:
 
 *: same component as the global interrupt controller
 
+### Sequence of operation of I2C
+
+1. Set desired address (CR[7:1]), direction (read or write, CR[0]) and number of bytes (CR[9:8])
+2. Set desired data to send DR[31:0] (up to 4 bytes)
+3. Enable I2C transmission by setting CR[10]
+4. Wait for end of transmission
+5. Go back to step 1
+
 ## I2S master transmitter
 
 | Offset | Register name | Description |
