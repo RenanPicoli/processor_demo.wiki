@@ -69,7 +69,8 @@ Triggering method is level-sensitive: active level is high.
 | 0x72 | 4 bytes | Filter status |
 | 0x73 | 4 bytes | Unused |
 | 0x74 to 0x77 | 16 bytes | interrupt controller |
-| 0x78 to 0x7F | 32 bytes | Unused |
+| 0x78 | 4 bytes | converted output|
+| 0x79 to 0x7F | 28 bytes | Unused |
 
 # Register Maps
 
