@@ -178,6 +178,8 @@ irq_ctrl bits:
 * bit 0: BTF (sucessful transfer)
 
 status register (read-only):
+
+* bit 7: LOCKED (pll of SCK_IN is locked)
 * bit 6: TX (I2S is transmitting)
 * bit 5: ROVF (right fifo is overflowing in this clock cycle)
 * bit 4: LOVF (left fifo is overflowing in this clock cycle)
