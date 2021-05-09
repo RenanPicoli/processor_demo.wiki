@@ -66,7 +66,7 @@ Triggering method is level-sensitive: active level is high.
 | 0x68 to 0x6F | 32 bytes | I2S master |
 | 0x70 | 4 bytes | Filter output |
 | 0x71 | 4 bytes | Desired response |
-| 0x72 | 4 bytes | Filter status |
+| 0x72 | 4 bytes | Filter control and status |
 | 0x73 | 4 bytes | Unused |
 | 0x74 to 0x77 | 16 bytes | interrupt controller |
 | 0x78 | 4 bytes | converted output|
@@ -202,14 +202,15 @@ status register (read-only):
 |:------:|:-------------:|:-----------:|
 | 0x00 | d_ff_desired | stores the desired response |
 
-## Filter status
+## Filter control and status
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 | filter_status | filter status of convergency |
+| 0x00 | filter_status | filter status of convergency and control |
 
-* bit 0: weight convergency; set this bit if weight converged (% change less than a certain value)
-* bit 1: response convergency; TO DO; if response converged (% change less than another certain value)
+* bit 0: filter enable; enables filter smapling clock
+* bit 1: weight convergency; set this bit if weight converged (% change less than a certain value)
+* bit 2: response convergency; TO DO; if response converged (% change less than another certain value)
 
 ## Interrupt controller
 
