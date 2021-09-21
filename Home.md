@@ -85,9 +85,8 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 to 0x05 | coeffs_b* | Feed-forward filter coefficients* |
-| 0x06 to 0x0A | coeffs_a*  | Feedback filter coefficients* |
-| 0x0B to 0x0F | Reserved  | Unused |
+| 0x00 to 0x03 | coeffs_b* | Feed-forward filter coefficients* |
+| 0x04 to 0x07 | coeffs_a*  | Feedback filter coefficients* |
 
 *: Whether a register contains feedback, feed-forward or invalid coefficient is determined by constants P,Q in the top level entity.
 
