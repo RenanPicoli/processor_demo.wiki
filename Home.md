@@ -39,9 +39,9 @@ Triggering method is level-sensitive: active level is high.
 
 1. Processor receives a single IRQ from interrupt controller
 
-2. Processor finishes current instruction. New interrupts are not allowed.
+2. Processor finishes current instruction. New interrupts are not allowed. (NOT IMPLEMENTED YET, for now interruptions are used only to wake up the processor after **halt** instruction)
 
-3. Processor saves context (register)
+3. Processor saves context (register) (NOT IMPLEMENTED YET)
 
 4. Software must read the register irq_pending in Interrupt controller status peripheral and check which peripheral(s) is(are) requesting interrupt(s)
 
@@ -55,7 +55,7 @@ Triggering method is level-sensitive: active level is high.
 
 8. Software then starts ISR checking the corresponding peripheral status register (SR) to check what caused the interruption and decide what to do
 
-9. After the ISR finishes, restores context
+9. After the ISR finishes, restores context (NOT IMPLEMENTED YET)
 
 # Memory Map
 
