@@ -98,14 +98,10 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 | 0x01 | x_fifo_output[1]* | x[n-1]* |
 | 0x02 | x_fifo_output[2]* | x[n-2]* |
 | 0x03 | x_fifo_output[3]* | x[n-3]* |
-| 0x04 | x_fifo_output[4]* | x[n-4]* |
-| 0x05 | x_fifo_output[5]* | x[n-5]* |
-| 0x06 | y_fifo_output[0]* | y[n-1]* |
-| 0x07 | y_fifo_output[1]* | y[n-2]* |
-| 0x08 | y_fifo_output[2]* | y[n-3]* |
-| 0x09 | y_fifo_output[3]* | y[n-4]* |
-| 0x0A | y_fifo_output[4]* | y[n-5]* |
-| 0x0B to 0x0F | Reserved | Unused |
+| 0x04 | y_fifo_output[0]* | y[n-1]* |
+| 0x05 | y_fifo_output[1]* | y[n-2]* |
+| 0x06 | y_fifo_output[2]* | y[n-3]* |
+| 0x07 | y_fifo_output[3]* | y[n-4]* |
 
 *: Whether a register contains input, output or invalid value is determined by constants P,Q in the top level entity.
 
