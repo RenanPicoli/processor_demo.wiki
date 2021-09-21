@@ -20,12 +20,12 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 
 # Clocks
 
-* The clock signal CLK_IN is provided by the onboard 50MHz oscillator, which is fed to a first PLL to produce 5MHz, whose output is fed to another PLL to generate 220500 Hz sampling clock, after this we use a factor 10 prescaler to produce sampling frequency (22050 Hz).
-* Processor and other peripherals use the 50MHz clock.
-* Processor fetches, decodes and executes  instructions at the rising edge of CLK_IN. Writing to register file is performed at falling edge of CLK_IN.
+* The clock signal CLK_IN is provided by the onboard 50MHz oscillator, which is fed to a first PLL to produce 4MHz, which feeds the processor. Another PLL converts 50 MHz to 12 MHz, whose output is fed to another PLL to generate 22059 Hz sampling clock and 20 MHz for I2S BCLK (bit clock). 
+* Processor and other peripherals (those memory-mapped) use the 4 MHz clock.
+* Processor fetches, decodes and executes instructions at the rising edge of CLK_IN. Writing to register file is performed at falling edge of CLK_IN.
 * Cache and other peripherals, which are memory-mapped, are also written at falling edge of CLK_IN.
-* The period of filter clock (sampling) is about 45.3 microseconds, so real time processing is possible.
-* Filter coefficients might be updated every sampling edge, as long as a WREN signal is held high on the previous sampling edge. Products envolving inputs are updated at rising edge (sampling clock), products envolving outputs (feedback) are updated at falling edge. Thus, filter output is valid only after falling edge of sampling clock.
+* The period of filter clock (sampling) is about 45.33 microseconds, so real time processing is obtained.
+* Filter coefficients might be updated every sampling edge, as long as a WREN signal is held high on the previous sampling edge. Products are updated at rising edge (sampling clock). These products are then added. Thus, this sum is stabilized some time after the sampling edge. This sum is latched at the **falling edge** of sampling clock. The filter output is registered, thus, is valid only after falling edge of sampling clock.
 
 # Addressing
 
