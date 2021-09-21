@@ -109,25 +109,25 @@ All registers are 32 bit wide (most of  them are used to stores single precision
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 to 0x1F | possible_outputs | generic 32 bit data |
+| 0x00 to 0x07 | possible_outputs | generic 32 bit data |
 
 ## Inner Product
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 to 0x0F | d_ff_A | 1st vector (A) components |
-| 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
-| 0x20 | d_ff_result  | result of inner product (A.B) |
-| 0x21 to 0x3F | Reserved  | Unused |
+| 0x00 to 0x07 | d_ff_A | 1st vector (A) components |
+| 0x08 to 0x0F | d_ff_B  | 2nd vector (B) components |
+| 0x10 | d_ff_result  | result of inner product (A.B) |
+| 0x11 to 0x1F | Reserved  | Unused |
 
 ## VMAC (vectorial multiply-accumulator)
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 to 0x0F | d_ff_A | 1st vector and accumulator (A) components |
-| 0x10 to 0x1F | d_ff_B  | 2nd vector (B) components |
-| 0x20 | d_ff_lambda | scalar (lambda) |
-| 0x21 to 0x3F | Reserved  | Unused |
+| 0x00 to 0x07 | d_ff_A | 1st vector and accumulator (A) components |
+| 0x08 to 0x0F | d_ff_B  | 2nd vector (B) components |
+| 0x10 | d_ff_lambda | scalar (lambda) |
+| 0x11 to 0x1F | Reserved  | Unused |
 
 ## I2C master
 
@@ -206,11 +206,11 @@ status register (read-only):
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 | filter_status | filter status of convergency and control |
+| 0x00 | filter_status | filter control and status of convergency (TO-DO) |
 
 * bit 0: filter enable; enables filter smapling clock
-* bit 1: weight convergency; set this bit if weight converged (% change less than a certain value)
-* bit 2: response convergency; TO DO; if response converged (% change less than another certain value)
+* bit 1: weight convergency; set this bit if weight converged (% change less than a certain value) (TO-DO)
+* bit 2: response convergency; TO DO; if response converged (% change less than another certain value) (TO-DO)
 
 ## Interrupt controller
 
