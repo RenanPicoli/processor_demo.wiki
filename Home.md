@@ -168,15 +168,15 @@ control register bits:
 * bit 7 LRFS: left-rifgt fifo select: 0 selects left fifo, 1 selects right fifo
 * bits 6:4 DS data size, (DS+1)*4 is the word length to use for each channel (will be also half of a frame size).
 
---		Each fifo stage contains two of these words (one frame), right-aligned.
+* *		Each fifo stage contains two of these words (one frame), right-aligned.
 
---		(000: 4 bit, 001: 8 bit, 010: 12 bit, 011: 16 bit, 100: 20 bit, 101: 24 bit, 110: 28 bit, 111: 32 bit)
+* *		(000: 4 bit, 001: 8 bit, 010: 12 bit, 011: 16 bit, 100: 20 bit, 101: 24 bit, 110: 28 bit, 111: 32 bit)
 
 * bits 3:1 NFR number of frames to transmit, if NFR=0, transmits forever;
 
---		Each frame is a pair of left-right data.
+* *		Each frame is a pair of left-right data.
 
---		Older data from fifo is sent first, MSB first for each channel)
+* *		Older data from fifo is sent first, MSB first for each channel)
 
 * bit 0: I2S_EN (write '1' to start, reset automatically)
 
