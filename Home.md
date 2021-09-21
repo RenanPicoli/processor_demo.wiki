@@ -210,7 +210,7 @@ status register (read-only):
 
 * bit 0: filter enable; enables filter smapling clock
 * bit 1: weight convergency; set this bit if weight converged (% change less than a certain value) (TO-DO)
-* bit 2: response convergency; TO DO; if response converged (% change less than another certain value) (TO-DO)
+* bit 2: response convergency; if response converged (% change less than another certain value) (TO-DO)
 
 ## Interrupt controller
 
