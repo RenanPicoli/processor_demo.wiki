@@ -79,7 +79,7 @@ Triggering method is level-sensitive: active level is high.
 
 # Register Maps
 
-All registers are 32 bit wide (most of  them are used to stores single precision floating point numbers). There are not any bits with special meaning, except where it is specified.
+All registers are 32 bit wide (most of  them are used to store single precision floating point numbers). There are not any bits with special meaning, except where it is specified.
 
 ## Filter Coefficients
 
