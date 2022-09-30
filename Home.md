@@ -218,6 +218,12 @@ status register (read-only):
 * bit 1: weight convergency; set this bit if weight converged (% change less than a certain value) (TO-DO)
 * bit 2: response convergency; if response converged (% change less than another certain value) (TO-DO)
 
+## 7 segments display data register
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | disp_7seg_DR | 32-bit word to be display in hex |
+
 ## Interrupt controller
 
 | Offset | Register name | Description |
