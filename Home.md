@@ -43,21 +43,17 @@ Triggering method on processor side is edge-sensitive: rising_edge is active.
 
 2. Processor finishes current instruction (register or memory write) and PC loads the start address of the ISR routine pointed by port ISR_ADDR. New interrupts are only allowed if their priority (programmed by software) is higher (lower number).
 
-3. Processor saves context (register file content).
+3. Processor automatically saves context (register file content).
 
 4. Software must read the register irq_pending in the peripheral's Interrupt controller status and check wich source under that peripheral generated the IRQ.
 
-5. Then, software must clear the pending bit of peripheral(s) which will be serviced. This prevents the interrupt to keep being raised while it is serviced
+5. For peripherals containing more than one interrupt source (I2C and I2S), software must clear the pending bit corresponding to interrupt source inside that peripheral. In this cause, software starts ISR checking the corresponding peripheral status register (SR) to check what caused the interruption and decide what to do.
 
-5.1 For peripherals containing more than one interrupt source (I2C and I2S), software must ADDITIONALLY clear the pending bit corresponding to interrupt source inside that peripheral
+6. Next instruction after clearing the pending bits is to send the signal IACK to the interrupt controller, which will route it the appropriate device. This done with the instruction **iret** (interrupt return)
 
-6. Next instruction after clearing the pending bits is to send the signal IACK to the interrupt controller, which will route it the appropriate device. New interrupts are enabled again
+7. Device must use IACK to asynchronously reset the corresponding IRQ line.
 
-7. Device must use IACK to reset the corresponding IRQ line
-
-8. Software then starts ISR checking the corresponding peripheral status register (SR) to check what caused the interruption and decide what to do
-
-9. After the ISR finishes, restores context (NOT IMPLEMENTED YET)
+8. After the ISR finishes, processor automatically restores context.
 
 # Memory Map
 
