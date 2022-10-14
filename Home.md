@@ -35,15 +35,17 @@ Bellow we see a plot comparing output of filter implemented in Octave e output s
 
 # Interruption Scheme
 
-Triggering method is level-sensitive: active level is high.
+Triggering method on peripheral side is level-sensitive: active level is high.
 
-1. Processor receives a single IRQ from interrupt controller
+Triggering method on processor side is edge-sensitive: rising_edge is active.
 
-2. Processor finishes current instruction. New interrupts are not allowed. (NOT IMPLEMENTED YET, for now interruptions are used only to wake up the processor after **halt** instruction)
+1. Processor receives a single IRQ pulse from interrupt controller, synchronized to its clock.
 
-3. Processor saves context (register) (NOT IMPLEMENTED YET)
+2. Processor finishes current instruction (register or memory write) and PC loads the start address of the ISR routine pointed by port ISR_ADDR. New interrupts are only allowed if their priority (programmed by software) is higher (lower number).
 
-4. Software must read the register irq_pending in Interrupt controller status peripheral and check which peripheral(s) is(are) requesting interrupt(s)
+3. Processor saves context (register file content).
+
+4. Software must read the register irq_pending in the peripheral's Interrupt controller status and check wich source under that peripheral generated the IRQ.
 
 5. Then, software must clear the pending bit of peripheral(s) which will be serviced. This prevents the interrupt to keep being raised while it is serviced
 
