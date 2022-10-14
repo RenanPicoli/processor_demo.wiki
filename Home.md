@@ -144,7 +144,7 @@ control register bits:
 * bits 7:1 slave address;
 * bit 0: read (0) or write (1)
 
-*: same component as the global interrupt controller
+*: NOT the same component as the global interrupt controller, this is not vectorized.
 
 ### Sequence of operation of I2C
 
@@ -194,7 +194,7 @@ status register (read-only):
 * bit 1: RFULL (right fifo is full)
 * bit 0: LFULL (left fifo is full)
 
-*: same component as the global interrupt controller
+*: NOT the same component as the global interrupt controller, this is not vectorized.
 
 ## Filter output
 
