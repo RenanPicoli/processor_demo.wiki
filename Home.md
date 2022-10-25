@@ -222,7 +222,7 @@ status register (read-only):
 |:------:|:-------------:|:-----------:|
 | 0x00 | disp_7seg_DR | 32-bit word to be display in hex |
 
-## Interrupt controller
+## Vectorized Interrupt controller
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
