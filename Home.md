@@ -237,8 +237,6 @@ status register (read-only):
 | 0x40 to 0x43 | priorities | isr priorities vector <br> (i-th entry stores priority <br> of IRQi_Handler) |
 | 0x44 to 0x5F | Reserved  | Unused |
 
-Smaller priority number means higher priority.
-
 irq_pend bits (read-only):
 * bit 0: filter_irq_pend_0; filter irq 0 (new sample, filter clock rising edge) is pending
 * bit 1: i2c_irq_pend; i2c generated irq is pending
@@ -267,4 +265,4 @@ vector(i) (read-write):
 * bits 31...0: number of first instruction of IRQi_Handler()
 
 priorities(i) (read-write):
-* bits 31...0: priority of IRQi
+* bits 31...0: priority of IRQi; smaller priority number means higher priority.
