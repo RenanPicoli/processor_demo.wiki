@@ -232,9 +232,9 @@ status register (read-only):
 | 0x03 | irq_status | interrupts status <br> (0x1 if there is an IRQ active, otherwise is 0x0) |
 | 0x04 | irq_curr_out | active interrupt <br> (converted to unsigned) |
 | 0x05 to 0x1F | Reserved  | Unused |
-| 0x20 to 0x23 | vector | isr addresses vector <br> (i-th entry stores instruction number <br> of IRQi_Handler start) |
+| 0x20 to 0x23 | vector | ISR addresses vector |
 | 0x24 to 0x3F | Reserved  | Unused |
-| 0x40 to 0x43 | priorities | isr priorities vector <br> (i-th entry stores priority <br> of IRQi_Handler) |
+| 0x40 to 0x43 | priorities | ISR priorities vector |
 | 0x44 to 0x5F | Reserved  | Unused |
 
 irq_pend bits (read-only):
@@ -262,7 +262,7 @@ irq_curr_out bits (read-only):
 * bits 5...0: if irq_status(0) is '1', represents the active IRQ enconded as unsigned
 
 vector(i) (read-write):
-* bits 31...0: number of first instruction of IRQi_Handler()
+* bits 31...0: instruction number of IRQi_Handler() start
 
 priorities(i) (read-write):
 * bits 31...0: priority of IRQi; smaller priority number means higher priority.
