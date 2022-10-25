@@ -227,14 +227,23 @@ status register (read-only):
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
 | 0x00 | irq_pend | interrupts pending |
-| 0x01 | iack_pend | acks pending |
-| 0x02 | iack_finished | acks finished (sent) |
-| 0x03 | Reserved  | Unused |
+| 0x01 | irq_active | ative interrupt <br> (one-hot of the interrupt currently in execution) |
+| 0x02 | irq_started | all interrupts that started |
+| 0x03 | irq_status | interrupts status <br> (0x1 if there is an IRQ active, otherwise is 0x0) |
+| 0x04 | irq_curr_out | active interrupt <br> (converted to unsigned) |
+| 0x05 to 0x1F | Reserved  | Unused |
+| 0x20 to 0x23 | vector | isr addresses vector <br> (i-th entry stores instruction number <br> of IRQi_Handler start) |
+| 0x24 to 0x3F | Reserved  | Unused |
+| 0x40 to 0x43 | priorities | isr priorities vector <br> (i-th entry stores priority <br> of IRQi_Handler) |
+| 0x44 to 0x5F | Reserved  | Unused |
+
+Smaller priority number means higher priority.
 
 irq_pend bits (write zero to clear, writing '1' does nothing):
 * bit 0: filter_irq_pend; filter generated irq is pending
 * bit 1: i2c_irq_pend; i2c generated irq is pending
 * bit 2: i2s_irq_pend; i2s generated irq is pending
+* bit 3: i2s_irq_pend; i2s generated irq is pending
 
 iack_pend bits (read-only):
 * bit 0: filter_iack_pend; filter iack is pending
