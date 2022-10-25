@@ -239,18 +239,32 @@ status register (read-only):
 
 Smaller priority number means higher priority.
 
-irq_pend bits (write zero to clear, writing '1' does nothing):
-* bit 0: filter_irq_pend; filter generated irq is pending
+irq_pend bits (read-only):
+* bit 0: filter_irq_pend_0; filter irq 0 (new sample, filter clock rising edge) is pending
 * bit 1: i2c_irq_pend; i2c generated irq is pending
 * bit 2: i2s_irq_pend; i2s generated irq is pending
-* bit 3: i2s_irq_pend; i2s generated irq is pending
+* bit 3: filter_irq_pend_1; filter irq 1 (new sample, filter clock rising edge) is pending
 
-iack_pend bits (read-only):
-* bit 0: filter_iack_pend; filter iack is pending
-* bit 1: i2c_iack_pend; i2c iack is pending
-* bit 2: i2s_iack_pend; i2s iack is pending
+irq_active bits (read-only, one-hot):
+* bit 0: filter_irq_active_0; filter irq 0 (new sample, filter clock rising edge) is currently active
+* bit 1: i2c_irq_active; i2c generated irq is currently active
+* bit 2: i2s_irq_active; i2s generated irq is currently active
+* bit 3: filter_irq_active_1; filter irq 1 (new sample, filter clock rising edge) is currently active
 
-iack_finished bits (read-only):
-* bit 0: filter_irq_pend; iack was sent to filter
-* bit 1: i2c_irq_pend; iack was sent to i2c 
-* bit 2: i2s_irq_pend; iack was sent to i2s
+irq_started bits (read-only):
+* bit 0: filter_irq_started_0; filter irq 0 (new sample, filter clock rising edge) has started
+* bit 1: i2c_irq_started; i2c generated irq has started
+* bit 2: i2s_irq_started; i2s generated irq has started
+* bit 3: filter_irq_started_1; filter irq 1 (new sample, filter clock rising edge) has started
+
+irq_status bits (read-only):
+* bit 0: global_irq_status; one if any IRQ is currently active
+
+irq_curr_out bits (read-only):
+* bits 5...0: if irq_status(0) is '1', represents the active IRQ enconded as unsigned
+
+vector(i) (read-write):
+* bits 31...0: number of first instruction of IRQi_Handler()
+
+priorities(i) (read-write):
+* bits 31...0: priority of IRQi
