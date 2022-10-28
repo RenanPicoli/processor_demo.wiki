@@ -2,7 +2,7 @@
 
 This project is a setup for testing microprocessor repo (https://github.com/RenanPicoli/microprocessor) by running an adaptative filter algorithm (for IIR filter) in Altera DE2-115 board
 
-<img src="https://user-images.githubusercontent.com/19754679/195099873-aa3d85b7-4d7b-4398-b082-e60f6e0ad7e5.png" title="setup for demo" width="800">
+<img src="https://user-images.githubusercontent.com/19754679/198656644-863de509-2e4f-4a0a-afcc-c0e799dcba09.svg" title="setup for demo" width="800">
 
 * A IIR filter reads inputs from a file stored in on-board FLASH.
 * The filter has only one input (current sample encoded as single precision) and only one output (single precision encoded current output), previous samples are stored inside the filter.
