@@ -77,9 +77,9 @@ Triggering method on processor side is edge-sensitive: rising_edge is active.
 | 0x74 | 4 bytes | display 7 segments <br> data register |
 | 0x75 to 0x7F | 44 bytes | Unused |
 | 0x80 to 0xFF | 512 bytes | interrupt controller |
-| 0x100 to 0xFFFFF7FF | 17179859968 bytes | Unused |
-| 0xFFFFF800 to 0xFFFFFBFF | 4096 bytes | instruction memory |
-| 0xFFFFFC00 to 0xFFFFFFBF | 3840 bytes | Unused |
+Unused space
+| 0x400 to 0x7FF | 4096 bytes | instruction memory |
+Unused space
 | 0xFFFFFFC0 to 0xFFFFFFFF | 256 bytes | program stack (internal to processor) |
 
 # Register Maps
