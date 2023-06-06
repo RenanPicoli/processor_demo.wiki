@@ -123,7 +123,11 @@ All registers are 32 bit wide (most of  them are used to store single precision 
 | 0x00 to 0x07 | d_ff_A | 1st vector (A) components |
 | 0x08 to 0x0F | d_ff_B  | 2nd vector (B) components |
 | 0x10 | d_ff_result  | result of inner product (A.B) |
-| 0x11 to 0x1F | Reserved  | Unused |
+| 0x11 | d_ff_ctrl | control of peripheral |
+| 0x12 to 0x1F | Reserved  | Unused |
+
+d_ff_ctrl bits:
+* bit 0: enables inner product calculation (write '1' to start, reset automatically)
 
 ## VMAC (vectorial multiply-accumulator)
 
