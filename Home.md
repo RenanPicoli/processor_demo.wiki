@@ -284,4 +284,4 @@ vector(i) (read-write):
 * bits 31...0: instruction number of IRQi_Handler() start
 
 priorities(i) (read-write):
-* bits 31...0: priority of IRQi; smaller priority number means higher priority.
+* bits 31...0: contains the number of IRQ with priority i; forces the programmer to sort IRQs in order of priority; smaller priority number means higher priority.
