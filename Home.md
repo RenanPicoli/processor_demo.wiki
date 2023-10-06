@@ -80,7 +80,7 @@ Triggering method on processor side is edge-sensitive: rising_edge is active.
 Unused space
 | 0x800 to 0x7FF | 4096 bytes | instruction memory |
 Unused space
-| 0xFFFFFFC0 to 0xFFFFFFFF | 256 bytes | program stack (internal to processor) |
+| 0xFFFFFF80 to 0xFFFFFFFF | 512 bytes | program stack (internal to processor) |
 
 # Register Maps
 
