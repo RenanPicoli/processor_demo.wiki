@@ -246,9 +246,9 @@ status register (read-only):
 | 0x06 | irq_mask | write '1' to mask interrupts |
 | 0x07 to 0x1F | Reserved  | Unused |
 | 0x20 to 0x23 | vector | ISR addresses vector |
-| 0x24 to 0x3F | Reserved  | Unused |
+| 0x24 to 0x3F | Reserved  | Reserved for software interrupts <br> or future peripherals |
 | 0x40 to 0x43 | priorities | ISR priorities vector |
-| 0x44 to 0x5F | Reserved  | Unused |
+| 0x44 to 0x5F | Reserved  | Reserved for software interrupts <br> or future peripherals |
 
 irq_pend bits (read-only):
 * bit 0: filter_irq_pend_0; filter irq 0 (new sample, filter clock rising edge) is pending
