@@ -242,7 +242,9 @@ status register (read-only):
 | 0x02 | irq_started | all interrupts that started |
 | 0x03 | irq_status | interrupts status <br> (0x1 if there is an IRQ active, otherwise is 0x0) |
 | 0x04 | irq_curr_out | active interrupt <br> (converted to unsigned) |
-| 0x05 to 0x1F | Reserved  | Unused |
+| 0x05 | sw_irq_reg| write '1' to generate interrupt |
+| 0x06 | irq_mask | write '1' to mask interrupts |
+| 0x07 to 0x1F | Reserved  | Unused |
 | 0x20 to 0x23 | vector | ISR addresses vector |
 | 0x24 to 0x3F | Reserved  | Unused |
 | 0x40 to 0x43 | priorities | ISR priorities vector |
@@ -267,10 +269,16 @@ irq_started bits (read-only):
 * bit 3: filter_irq_started_1; filter irq 1 (new sample, filter clock rising edge) has started
 
 irq_status bits (read-only):
-* bit 0: global_irq_status; one if any IRQ is currently active
+* bit 0: global_irq_status; '1' if any IRQ is currently active
 
 irq_curr_out bits (read-only):
 * bits 5...0: if irq_status(0) is '1', represents the active IRQ enconded as unsigned
+
+sw_irq_reg bits (read-write):
+* bits 31...0: software write '1' to bit i generate interrupt i, will set pending bit of interrupt i, IRQi_Handler() will execute, iret will NOT assert IACK_OUT of corresponding peripheral
+
+irq_mask bits (read-write):
+* bits 31...0: write '1' to bit i mask interrupt i, will NOT set pending bit of interrupt i, IRQi_Handler() will NOT execute, even if software or hardware request it
 
 vector(i) (read-write):
 * bits 31...0: instruction number of IRQi_Handler() start
