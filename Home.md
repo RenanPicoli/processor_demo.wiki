@@ -64,8 +64,7 @@ Triggering method on processor side is edge-sensitive: rising_edge is active.
 |:-----:|:-----:|:-------:|
 | 0x00 to 0x07 | 32 bytes | Filter coefficients |
 | 0x08 to 0x0F | 32 bytes | Filter xN |
-| 0x10 to 0x17 | 32 bytes | Cache (8 addresses) |
-| 0x18 to 0x1F | 32 bytes | Unused |
+| 0x10 to 0x1F | 64 bytes | Cache (16 addresses) |
 | 0x20 to 0x3F | 128 bytes | Inner product |
 | 0x40 to 0x5F | 128 bytes | VMAC |
 | 0x60 to 0x67 | 32 bytes | I2C master |
