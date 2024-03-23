@@ -74,7 +74,9 @@ Triggering method on processor side is edge-sensitive: rising_edge is active.
 | 0x72 | 4 bytes | Filter control and status |
 | 0x73 | 4 bytes | converted output|
 | 0x74 | 4 bytes | display 7 segments <br> data register |
-| 0x75 to 0x7F | 44 bytes | Unused |
+| 0x75 | 4 bytes | LCD controller |
+| 0x76 to 0x77 | 8 bytes | fp32_to_int32 <br> (general purpose)|
+| 0x78 to 0x7F | 36 bytes | Unused |
 | 0x80 to 0xFF | 512 bytes | interrupt controller |
 | 0x100 to 0x10F | 32 bytes | tmp vector |
 Unused space
