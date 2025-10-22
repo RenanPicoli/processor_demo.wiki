@@ -78,7 +78,7 @@ Triggering method on processor side is edge-sensitive: rising_edge is active.
 | 0x76 to 0x77 | 8 bytes | fp32_to_int32 <br> (general purpose)|
 | 0x78 to 0x79 | 8 bytes | UART peripheral <br> (IF AVAILABLE)|
 | 0x7A to 0x7D | 16 bytes | DMA |
-| 0x7E to 0x7F | 8 bytes | Unused |
+| 0x7E to 0x7F | 8 bytes | VGA controller |
 | 0x80 to 0xFF | 512 bytes | interrupt controller |
 | 0x100 to 0x10F | 32 bytes | tmp vector |
 Unused space
