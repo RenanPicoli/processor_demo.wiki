@@ -82,7 +82,7 @@ Triggering method on processor side is edge-sensitive: rising_edge is active.
 | 0x80 to 0xFF | 512 bytes | interrupt controller |
 | 0x100 to 0x10F | 32 bytes | tmp vector |
 Unused space
-| 0x800 to 0xFFF | 8192 bytes | instruction memory |
+| 0x8000 to 0xFFFF | 32 KB | instruction memory |
 Unused space
 | 0x2000000 to 0x3FFFFFF | 128 MB | SDRAM |
 Unused space
