@@ -279,11 +279,11 @@ Control register bits:
 Control register bits:
 * bit 0: SYNC_N
 * bit 1: BLANK_N
-* bit 2: fifo_empty
-* bit 3: fifo_full
+* bit 2: fifo_empty (read-only)
+* bit 3: fifo_full (read-only)
 * bit 4: vga_start_cmd; write '1' to start
-* bit 5: vga_started
-* bit 6: vga_start_cmd; (start command received, waiting to start the transmission when a new frame starts)
+* bit 5: vga_started (read-only)
+* bit 6: vga_start_cmd (read-only, start command received, waiting to start the transmission when a new frame starts)
 
 ### Sequence of operation of VGA
 
