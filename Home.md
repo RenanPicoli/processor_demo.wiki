@@ -240,6 +240,32 @@ status register (read-only):
 |:------:|:-------------:|:-----------:|
 | 0x00 | disp_7seg_DR | 32-bit word to be display in hex |
 
+## Direct Memory Access (DMA)
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | src_addr | source address |
+| 0x01 | dst_addr | destination address |
+| 0x02 | num_xfers| number of transfers |
+| 0x03 | CR | control register |
+
+Control register bits:
+* bit 0: START
+* bit 1: IRQ (finished)
+* bit 2: SINC
+* bit 3: DINC
+* bit 6:4: UNUSED. Previously, was SRC_LAT (source memory latency in mem_clk cycles)
+* bit 7: AUTOSTART (after the manual start, repeats the transfer forever
+
+### Sequence of operation of DMA
+1. Set the source address (first read position, if source addresses increase)
+2. Set the destination address (first written position, if destination addresses increase)
+3. Set the number of transfers (in 32-bit words), register num_xfers
+4. Set the SINC bit of control register ('1' if source address increase, '0' if the source address is fixed)
+5. Set the DINC bit of control register ('1' if destination address increase, '0' if the destination address is fixed)
+6. Set the AUTOSTART bit of control register ('1' if the transation should restart immediately when it finishes, '0' for single run transactions)
+7. With the  CR register configured, write '1' to START bit to start transfers
+
 ## Vectorized Interrupt controller
 
 | Offset | Register name | Description |
