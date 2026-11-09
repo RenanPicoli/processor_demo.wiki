@@ -258,6 +258,7 @@ Control register bits:
 * bit 7: AUTOSTART (after the manual start, repeats the transfer forever
 
 ### Sequence of operation of DMA
+
 1. Set the source address (first read position, if source addresses increase)
 2. Set the destination address (first written position, if destination addresses increase)
 3. Set the number of transfers (in 32-bit words), register num_xfers
@@ -266,6 +267,31 @@ Control register bits:
 6. Set the AUTOSTART bit of control register ('1' if the transation should restart immediately when it finishes, '0' for single run transactions)
 7. With the CR register configured, write '1' to START bit to start transfers
 8. When a transfer finishes, IRQ is raised (also mapped to bit 1 of CR) until CPU sends acknowledgement (IACK line), even if AUTOSTART is set.
+
+## VGA controller
+
+| Offset | Register name | Description |
+|:------:|:-------------:|:-----------:|
+| 0x00 | DR | data register |
+| 0x01 | CR | control register |
+| 0x02 | f_count | frame count |
+
+Control register bits:
+* bit 0: SYNC_N
+* bit 1: BLANK_N
+* bit 2: fifo_empty
+* bit 3: fifo_full
+* bit 4: vga_start_cmd; write '1' to start
+* bit 5: vga_started
+* bit 6: vga_start_cmd; (start command received, waiting to start the transmission when a new frame starts)
+
+### Sequence of operation of VGA
+
+1. Set SYNC_N to '1' (no sync on green)
+2. Set BLANK_N to '1' (no direct blanking)
+3. Configure VGA to transmit continuously from SDRAM framebuffer to VGA:DR
+4. start DMA
+5. Write '1' to CR(4) to start VGA as soon as you start DMA
 
 ## Vectorized Interrupt controller
 
