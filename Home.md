@@ -264,7 +264,8 @@ Control register bits:
 4. Set the SINC bit of control register ('1' if source address increase, '0' if the source address is fixed)
 5. Set the DINC bit of control register ('1' if destination address increase, '0' if the destination address is fixed)
 6. Set the AUTOSTART bit of control register ('1' if the transation should restart immediately when it finishes, '0' for single run transactions)
-7. With the  CR register configured, write '1' to START bit to start transfers
+7. With the CR register configured, write '1' to START bit to start transfers
+8. When a transfer finishes, IRQ is raised (also mapped to bit 1 of CR) until CPU sends acknowledgement (IACK line), even if AUTOSTART is set.
 
 ## Vectorized Interrupt controller
 
