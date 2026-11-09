@@ -238,7 +238,7 @@ status register (read-only):
 
 | Offset | Register name | Description |
 |:------:|:-------------:|:-----------:|
-| 0x00 | disp_7seg_DR | 32-bit word to be display in hex |
+| 0x00 | disp_7seg_DR | 32-bit word to be displayed in hex |
 
 ## Direct Memory Access (DMA)
 
