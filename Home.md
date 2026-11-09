@@ -290,7 +290,7 @@ Control register bits:
 1. Set SYNC_N to '1' (no sync on green)
 2. Set BLANK_N to '1' (no direct blanking)
 3. Configure VGA to transmit continuously from SDRAM framebuffer to VGA:DR
-4. start DMA
+4. Start DMA
 5. Write '1' to CR(4) to start VGA as soon as you start DMA
 
 ## Vectorized Interrupt controller
