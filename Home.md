@@ -230,8 +230,9 @@ status register (read-only):
 | 0x00 | filter_status | filter control and status of convergency (TO-DO) |
 
 * bit 0: filter enable; enables filter smapling clock
-* bit 1: weight convergency; set this bit if weight converged (% change less than a certain value) (TO-DO)
-* bit 2: response convergency; if response converged (% change less than another certain value) (TO-DO)
+* bit 1: software reset; write '1' to reset board
+* bit 2: TO-DO: weight convergency; set this bit if weight converged (% change less than a certain value)
+* bit 3: TO-DO: response convergency; if response converged (% change less than another certain value)
 
 ## 7 segments display data register
 
